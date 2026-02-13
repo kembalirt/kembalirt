@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kembali | Experiencias de Élite</title>
+    <style>
+        :root { --naranja: #FF8C42; --turquesa: #00A8B5; --crema: #F9F7F2; --oscuro: #1A1A1A; --whatsapp: #25D366; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--crema); color: var(--oscuro); }
+
+        /* LOGO FLOTANTE ORIGINAL */
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+        .logo-container { background: white; padding: 25px; border-radius: 40px; box-shadow: 0 12px 35px rgba(0,0,0,0.06); margin-bottom: 40px; animation: floatingBounce 4s infinite ease-in-out; }
+        @keyframes floatingBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+        .logo-kembali { width: 340px; max-width: 75vw; display: block; border-radius: 22px; }
+        .hero h1 { font-size: 3rem; line-height: 1.1; max-width: 850px; margin-bottom: 40px; font-weight: 800; }
+        .hero h1 span { color: var(--turquesa); display: block; font-size: 0.6em; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; }
+
+        /* SECCIÓN IDENTIDAD CON BORDES ORIGINALES */
+        .seccion-identidad { padding: 80px 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; background: white; border-radius: 60px 60px 0 0; }
+        .card-emo { padding: 50px; background: var(--crema); border-radius: 50px; border: 1px solid rgba(0,0,0,0.03); }
+        .mision-card { border-top: 10px solid var(--turquesa); }
+        .vision-card { border-top: 10px solid var(--naranja); }
+        .card-emo h3 { font-size: 2.2rem; margin-bottom: 20px; font-weight: 700; }
+        .mision-card h3 { color: var(--turquesa); }
+        .vision-card h3 { color: var(--naranja); }
+
+        /* SERVICIOS */
+        .servicios-grid { padding: 60px 10% 40px 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; background: white; }
+        .portal { height: 500px; border-radius: 60px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 50px; transition: 0.4s; cursor: pointer; }
+        .turismo { background-color: var(--turquesa); border-bottom: 15px solid #008a94; }
+        .corp { background-color: var(--oscuro); border-bottom: 15px solid #000; }
+        .rec { background-color: var(--naranja); border-bottom: 15px solid #e67e3a; }
+        .portal h2 { font-size: 2.8rem; font-weight: 800; color: white; }
+
+        /* PROPUESTA DE VALOR */
+        .valor-seccion { padding: 60px 10% 100px 10%; background: white; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center; }
+        .valor-item h4 { font-size: 1.5rem; color: var(--turquesa); margin-bottom: 10px; text-transform: uppercase; }
+        .valor-item p { opacity: 0.7; line-height: 1.5; }
+
+        /* REDES SOCIALES IZQUIERDA */
+        .social-sidebar { position: fixed; left: 30px; bottom: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 5000; }
+        .social-icon { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s; }
+        .social-icon svg { width: 30px; height: 30px; fill: var(--oscuro); }
+        .social-icon:hover { transform: scale(1.1); background: var(--turquesa); }
+        .social-icon:hover svg { fill: white; }
+
+        /* WHATSAPP DERECHA */
+        .wsp-float { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 5000; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: 0.3s; }
+        .wsp-float svg { width: 40px; height: 40px; fill: white; }
+
+        /* MODALES Y CHECKLIST ORIGINALES (INALTERADOS) */
+        .modal { position: fixed; inset: 0; background: var(--crema); z-index: 6000; display: none; padding: 100px 10%; overflow-y: auto; }
+        .modal.active { display: block; animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .close-btn { position: fixed; top: 40px; right: 40px; background: var(--oscuro); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 2rem; z-index: 7000; }
+        .modal-list { list-style: none; margin: 40px 0; }
+        .modal-list li { font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; padding: 25px; background: white; border-radius: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .check-svg { width: 30px; height: 30px; fill: var(--naranja); flex-shrink: 0; }
+
+        /* FORMULARIO COTIZACIÓN */
+        .form-container { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        .form-container input, .form-container textarea { padding: 20px; border-radius: 20px; border: 1px solid #ddd; font-size: 1rem; width: 100%; }
+        .btn-send { padding: 20px; background: var(--turquesa); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1.1rem; }
+
+        /* FOOTER OSCURO */
+        footer { padding: 80px 10%; background: var(--oscuro); color: white; text-align: center; border-radius: 60px 60px 0 0; }
+        .btn-cotizar { display: inline-block; padding: 18px 50px; background: var(--naranja); color: white; text-decoration: none; border-radius: 50px; font-weight: 700; margin-bottom: 40px; cursor: pointer; border: none; font-size: 1.1rem; transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+    <!-- REDES SOCIALES VINCULADAS A @KEMBALIRT -->
+    <div class="social-sidebar">
+        <a href="https://www.instagram.com" target="_blank" class="social-icon"><svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z""")/>></svg></a>
+        <a href="https://www.tiktok.com" target="_blank" class="social-icon"><svg viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z""")/>></svg></a>
+        <a href="https://www.facebook.com" target="_blank" class="social-icon"><svg viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.75l-11 71.69h-57.75V501C413.31 482.38 504 379.78 504 256z""")/>></svg></a>
+    </div>
+
+    <!-- WHATSAPP DERECHA -->
+    <a href="https://wa.me" class="wsp-float" target="_blank">
+        <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.4 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.5-11.3 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.5 5.5-9.2 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.4-29.9-17-41.2-4.5-10.9-9.1-9.4-12.4-9.6H167c-4.2 0-10.9 1.6-16.6 7.7-5.6 6.1-21.3 20.8-21.3 50.8 0 29.9 21.8 58.8 24.8 62.8 3 4.1 42.9 65.5 103.8 91.8 14.5 6.3 25.8 10.1 34.6 13 14.6 4.6 27.9 4 38.4 2.4 11.7-1.8 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z""")/>></svg>
+    </a>
+
+    <section class="hero">
+        <div class="logo-container"><img src="logo.png" alt="Kembali" class="logo-kembali"></div>
+        <h1>Diseñamos Legados.<span>Tú creas el recuerdo.</span></h1>
+    </section>
+
+    <section class="seccion-identidad">
+        <div class="card-emo mision-card"><h3>Misión</h3><p>Planificar soluciones integrales que superen expectativas, transformando cada proyecto en una experiencia segura e impecable en territorio venezolano.</p></div>
+        <div class="card-emo vision-card"><h3>Visión</h3><p>Consolidarnos como la operadora logística de referencia en Venezuela, destacando por nuestra excelencia operativa en los sectores corporativo y familiar.</p></div>
+    </section>
+
+    <section class="servicios-grid">
+        <div class="portal turismo" onclick="openPortal('turismo')"><h2>Turismo</h2></div>
+        <div class="portal corp" onclick="openPortal('corp')"><h2>Corporativo</h2></div>
+        <div class="portal rec" onclick="openPortal('rec')"><h2>Recreación</h2></div>
+    </section>
+
+    <section class="valor-seccion">
+        <div class="valor-item"><h4>Seguridad</h4><p>Protocolos estrictos para tu tranquilidad absoluta.</p></div>
+        <div class="valor-item"><h4>Excelencia</h4><p>Atención al detalle en cada fase del proyecto.</p></div>
+        <div class="valor-item"><h4>Compromiso</h4><p>Transformamos visiones en realidades memorables.</p></div>
+    </section>
+
+    <footer>
+        <h2 style="font-size: 2.5rem; margin-bottom: 5px;">KEMBALI</h2>
+        <p style="opacity: 0.6; margin-bottom: 30px;">Experiencias, Logística & Turismo</p>
+        <button class="btn-cotizar" onclick="openCotizacion()">Solicitar Cotización</button>
+        <p style="font-size: 0.8rem; opacity: 0.4;">&copy; 2026 Kembali Experiencias de Élite. Caracas, Venezuela.</p>
+    </footer>
+
+    <!-- MODAL COTIZACIÓN -->
+    <div id="modal-cotizar" class="modal">
+        <div class="close-btn" onclick="closeCotizacion()">&times;</div>
+        <div class="form-container">
+            <h2 style="font-size: 2.5rem; color: var(--turquesa); margin-bottom: 10px;">Nueva Cotización</h2>
+            <p style="margin-bottom: 30px;">Envíanos tu solicitud a kambalirt@gmail.com</p>
+            <form action="mailto:kambalirt@gmail.com" method="post" enctype="text/plain">
+                <input type="text" name="Nombre" placeholder="Nombre completo" required style="margin-bottom: 15px;">
+                <input type="email" name="Email" placeholder="Correo electrónico" required style="margin-bottom: 15px;">
+                <textarea name="Mensaje" rows="6" placeholder="Cuéntanos tu proyecto..." required></textarea>
+                <button type="submit" class="btn-send" style="margin-top: 20px;">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SERVICIOS ORIGINAL -->
+    <div id="portal-modal" class="modal">
+        <div class="close-btn" onclick="closePortal()">&times;</div>
+        <h2 id="modal-title" style="font-size: 3.5rem; color: var(--turquesa); margin-bottom: 20px;"></h2>
+        <ul id="modal-list" class="modal-list"></ul>
+    </div>
+
+    <script>
+        const servicios = {
+            turismo: { t: "Turismo Nacional", i: ["Vuelos Privados", "Canaima & Los Roques", "Hospedaje VIP", "Rutas Gastronómicas"] },
+            corp: { t: "Élite Corporativa", i: ["Traslados Ejecutivos", "Congresos VIP", "Seguridad y Escoltas", "Catering de Autor"] },
+            rec: { t: "Recreación", i: ["Campamentos", "Graduaciones", "Team Building", "Eventos Temáticos"] }
+        };
+        const checkIcon = `<svg class="check-svg" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z""")/>></svg>`;
+        function openPortal(id) {
+            document.getElementById('modal-title').innerText = servicios[id].t;
+            document.getElementById('modal-list').innerHTML = servicios[id].i.map(x => `<li>${checkIcon} ${x}</li>`).join('');
+            document.getElementById('portal-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePortal() { document.getElementById('portal-modal').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        function openCotizacion() { document.getElementById('modal-cotizar').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeCotizacion() { document.getElementById('modal-cotizar').classList.remove('active'); document.body.style.overflow = 'auto'; }
+    </script>
+</body>
+</html>
